@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", "Georgia", ui-serif, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Extracted theme variables from Sophisticated Dark */
+  --color-bg: #050505;
+  --color-surface: #111111;
+  --color-surfacelight: #1a1a1a;
+  --color-bordergold: #262626;
+  --color-accentgold: #c5a059;
+
+  /* Remap Zinc palette to match Sophisticated Dark premium surfaces */
+  --color-zinc-950: #050505;
+  --color-zinc-900: #111111;
+  --color-zinc-850: #1a1a1a;
+  --color-zinc-800: #262626;
+  --color-zinc-100: #ffffff;
+  --color-zinc-400: #a1a1aa;
+
+  /* Remap Emerald palette to Gold for luxury dashboard highlighting */
+  --color-emerald-400: #e2c184;
+  --color-emerald-500: #c5a059;
+  --color-emerald-600: #a38144;
+  --color-emerald-900: #221c10;
+  --color-emerald-950: #13100a;
+}
+
+/* Sophisticated custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a059;
+}
+
+/* Custom premium glow effects */
+.gold-glow {
+  box-shadow: 0 0 15px rgba(197, 160, 89, 0.15);
+}
+
+.gold-border-glow {
+  border-color: rgba(197, 160, 89, 0.25) !important;
+}
+

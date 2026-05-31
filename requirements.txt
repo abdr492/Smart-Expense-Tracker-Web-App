@@ -1,0 +1,15 @@
+# Node.js/npm Project Dependencies
+# This project uses Node.js with npm package manager (not Python)
+# 
+# To install all dependencies, run: npm install
+# 
+# Key Dependencies:
+# - React 19.0.1 - UI framework
+# - Express 4.21.2 - Web server
+# - Vite 6.2.3 - Build tool
+# - Firebase 12.14.0 - Backend services
+# - TypeScript 5.8.2 - Type-safe JavaScript
+# - Tailwind CSS 4.1.14 - CSS framework
+# - Google GenAI 2.4.0 - AI integration
+# 
+# For detailed dependencies, see package.json

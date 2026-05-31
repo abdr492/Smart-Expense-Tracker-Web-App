@@ -1,0 +1,10 @@
+{
+  "name": "Smart Expense Tracker",
+  "description": "A smart expense tracker with real-time dashboard visualization, secure bank syncing, recurring payment alerts, receipt scanning using Gemini OCR, and full offline support.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

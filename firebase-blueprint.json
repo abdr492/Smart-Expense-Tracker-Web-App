@@ -1,0 +1,155 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile with preference settings and customized categories.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The unique user ID"
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address"
+        },
+        "currency": {
+          "type": "string",
+          "description": "Standard selected base currency, e.g., USD, EUR"
+        },
+        "customCategories": {
+          "type": "array",
+          "description": "Array of user-defined spending categories"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of last modification"
+        }
+      },
+      "required": ["userId", "email"]
+    },
+    "Expense": {
+      "title": "Expense Entry",
+      "description": "Individual spending transaction, either manually entered, bank-synced, or scanned.",
+      "type": "object",
+      "properties": {
+        "expenseId": {
+          "type": "string",
+          "description": "Unique ID for the expense"
+        },
+        "userId": {
+          "type": "string",
+          "description": "The owner of this transaction"
+        },
+        "amount": {
+          "type": "number",
+          "description": "Numeric spending amount in transaction currency"
+        },
+        "currency": {
+          "type": "string",
+          "description": "Currency code of this specific expense"
+        },
+        "category": {
+          "type": "string",
+          "description": "Spending category tag"
+        },
+        "merchant": {
+          "type": "string",
+          "description": "The merchant/business where money was spent"
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional notes or details"
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Y-M-D calendar event when occurred"
+        },
+        "isSyncedBank": {
+          "type": "boolean",
+          "description": "Whether this was linked from an active bank card"
+        },
+        "bankName": {
+          "type": "string",
+          "description": "Name of linked institution if synced"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Database insertion timestamp"
+        }
+      },
+      "required": ["expenseId", "userId", "amount", "currency", "category", "date"]
+    },
+    "Subscription": {
+      "title": "Recurring Subscription",
+      "description": "Regular billing contracts, utility bills, or repeating dues.",
+      "type": "object",
+      "properties": {
+        "subscriptionId": {
+          "type": "string",
+          "description": "Unique ID of the subscription"
+        },
+        "userId": {
+          "type": "string",
+          "description": "The subscriber's user ID"
+        },
+        "name": {
+          "type": "type",
+          "description": "Display name of the subscription"
+        },
+        "amount": {
+          "type": "number",
+          "description": "Cost of subscription"
+        },
+        "currency": {
+          "type": "string",
+          "description": "Currency details"
+        },
+        "frequency": {
+          "type": "string",
+          "description": "Billing cycle, e.g., monthly, annually"
+        },
+        "category": {
+          "type": "string",
+          "description": "Billing category"
+        },
+        "nextDueDate": {
+          "type": "string",
+          "format": "date",
+          "description": "Upcoming payment deadline"
+        },
+        "alertDaysBefore": {
+          "type": "number",
+          "description": "Number of days in advance to send visual and system reminders"
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Status of subscription"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Database entry timestamp"
+        }
+      },
+      "required": ["subscriptionId", "userId", "name", "amount", "currency", "frequency", "nextDueDate"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Stores individual user preferences, localized currency rules, and customized categories."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": "Expense",
+      "description": "User specific expenses list"
+    },
+    "/users/{userId}/subscriptions/{subscriptionId}": {
+      "schema": "Subscription",
+      "description": "User specific recurring subscriptions and due checks"
+    }
+  }
+}

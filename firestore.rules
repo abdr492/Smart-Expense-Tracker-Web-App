@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Reusable global helper operations
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // 3. User sub-collections locking patterns
+    match /users/{userId} {
+      allow get, write: if isOwner(userId) && isValidId(userId);
+
+      match /expenses/{expenseId} {
+        allow read, write: if isOwner(userId) && isValidId(userId) && isValidId(expenseId);
+      }
+
+      match /subscriptions/{subscriptionId} {
+        allow read, write: if isOwner(userId) && isValidId(userId) && isValidId(subscriptionId);
+      }
+    }
+  }
+}

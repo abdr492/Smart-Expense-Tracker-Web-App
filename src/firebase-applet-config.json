@@ -1,0 +1,9 @@
+{
+  "apiKey": "placeholder-api-key-to-allow-compilation-prior-to-setup",
+  "authDomain": "placeholder.firebaseapp.com",
+  "projectId": "placeholder-project",
+  "storageBucket": "placeholder.appspot.com",
+  "messagingSenderId": "000000000001",
+  "appId": "1:000000000001:web:000000000000000000",
+  "firestoreDatabaseId": "(default)"
+}
